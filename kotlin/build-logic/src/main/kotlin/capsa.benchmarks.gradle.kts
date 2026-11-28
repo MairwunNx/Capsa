@@ -63,7 +63,10 @@ benchmark {
 // kotlinx-benchmark 0.5.0 has no option for JMH profilers, so this task runs the JMH jar it builds with `-prof gc`.
 // The settings match the main configuration. The report is the input of tools/bench_compare.py and the source of the baseline.
 // The plugin creates jvmBenchmarkJar after the project is evaluated, so the jar is wired by its path and the task name.
+// That jar packs capsa-core without waiting for its jar task: after a clean build it lacks the runtime classes.
+// The runtime classpath next to it builds capsa-core first and puts it on the classpath.
 val jmhJar = files(layout.buildDirectory.file("benchmarks/jvm/jars/${project.name}-jvm-jmh-JMH.jar")).builtBy("jvmBenchmarkJar")
+val jvmRuntime = configurations.named("jvmRuntimeClasspath")
 tasks.register<JavaExec>("jvmGcBenchmark") {
     group = "benchmark"
     description = "Runs the JVM benchmarks with the JMH GC profiler: throughput and allocations per operation"
@@ -71,7 +74,7 @@ tasks.register<JavaExec>("jvmGcBenchmark") {
     inputs.files(jmhJar)
     outputs.file(report)
     outputs.upToDateWhen { false }
-    classpath(jmhJar)
+    classpath(jmhJar, jvmRuntime)
     mainClass = "org.openjdk.jmh.Main"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(libs.version("jvm-toolchain").toInt()) }
     argumentProviders += CommandLineArgumentProvider {
