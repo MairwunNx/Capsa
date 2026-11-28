@@ -1,5 +1,8 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
+  - name: 💬 Questions and ideas
+    url: https://github.com/MairwunNx/Capsa/discussions
+    about: Ask how to build a screen, a host, or a test with Capsa.
   - name: 📖 Wiki
     url: https://github.com/MairwunNx/Capsa/wiki
     about: The manual – installation, hosting, work, effects, testing, and the FAQ.
