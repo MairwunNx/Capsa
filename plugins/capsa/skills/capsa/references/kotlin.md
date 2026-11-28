@@ -173,12 +173,12 @@ The whole timer, with `ticks` and an effect on zero, is the recipe “Timer: a s
 | `work(key, onError, policy, debounce, retry) { suspend -> O }` | One run, one signal. The block may make several calls. Returns `Work<O>`: the block and `onError` return the capability’s own signals |
 | `stream(key, onError, policy, whileVisible, retry) { Flow<O> }` | A subscription. No debounce parameter |
 | `val works = object { fun load() = work(…) }` | Groups the works of a capability at the top of its block, so reactions call `works.load()` |
-
-Inside the `capability { }` block, a local `object` there included, `work` and `stream` are members of the builder, typed to the capability’s `O`. Call them without type arguments and without importing `com.mairwunnx.capsa.work` or `stream`: the member wins, so `stream(key = TICK, onError = { TimerFailed }) { flow { emit(Ticked) } }` compiles. That’s why works belong inside the block. The top-level `work` and `stream` serve code outside it, where the signal type may need an explicit argument: `work<LikeSignal>(…)`.
 | `WorkKey(name)` | A value class. Keep it in a `private val` of the capability file |
 | `WorkPolicy.Latest`, `KeepExisting`, `Parallel` | `Latest` is the default |
 | `Retry(times, delay, factor = 1.0, maxDelay = INFINITE, retryIf = { true })` | The delay before retry `n` is `delay * factor^n`, capped by `maxDelay` |
 | `Work<O>.signals()` | The flow of a work with `onError` attached. A test can collect it without the runtime |
+
+Inside the `capability { }` block, a local `object` there included, `work` and `stream` are members of the builder, typed to the capability’s `O`. Call them without type arguments and without importing `com.mairwunnx.capsa.work` or `stream`: the member wins, so `stream(key = TICK, onError = { TimerFailed }) { flow { emit(Ticked) } }` compiles. That’s why works belong inside the block. The top-level `work` and `stream` serve code outside it, where the signal type may need an explicit argument: `work<LikeSignal>(…)`.
 
 ## Projections
 
