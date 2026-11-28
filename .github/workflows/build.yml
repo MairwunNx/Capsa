@@ -1,15 +1,15 @@
 name: Build
 
-# Documentation, pictures, and their generator build nothing, so a change to them alone runs no build.
+# Documentation, pictures, and their generator build nothing, so a push of them alone runs no build.
+# A pull request always runs it, so its jobs can serve as required checks: a skipped run would never report them.
 on:
   push:
     branches: [master]
-    paths-ignore: &docs
+    paths-ignore:
       - "docs/**"
       - "**/*.md"
       - "tools/diagrams.py"
   pull_request:
-    paths-ignore: *docs
 
 permissions:
   contents: read
