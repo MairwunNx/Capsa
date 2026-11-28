@@ -1,0 +1,80 @@
+name: 🐞 Bug report
+description: Capsa does something it shouldn’t, or the docs say something Capsa doesn’t do.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A small example that shows the bug helps me most.
+        A vulnerability goes to [SECURITY.md](https://github.com/MairwunNx/Capsa/blob/master/SECURITY.md), not here.
+  - type: input
+    id: capsa
+    attributes:
+      label: Capsa version
+      placeholder: 0.99.0
+    validations:
+      required: true
+  - type: dropdown
+    id: platforms
+    attributes:
+      label: Platforms
+      description: Where the bug shows up.
+      multiple: true
+      options:
+        - Android
+        - iOS
+        - macOS
+        - JVM desktop
+        - Tests on the JVM
+        - Tests on Kotlin/Native
+    validations:
+      required: true
+  - type: dropdown
+    id: modules
+    attributes:
+      label: Modules
+      multiple: true
+      options:
+        - capsa-core
+        - capsa-host
+        - capsa-viewmodel
+        - capsa-compose
+        - capsa-test
+        - capsa-viewmodel-test
+        - capsa-detekt
+        - The plugin or the skills for agents
+        - I don’t know
+  - type: input
+    id: kotlin
+    attributes:
+      label: Kotlin version
+      placeholder: 2.4.21
+    validations:
+      required: true
+  - type: input
+    id: compose
+    attributes:
+      label: Compose Multiplatform version
+      description: Leave it empty when you don’t use Compose.
+      placeholder: 1.12.2
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal example
+      description: The smallest capability, host, or test that shows the bug. A test on `capsaHarness` is best.
+      render: kotlin
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and stack trace
+      description: The violation report, the stack trace, or the log of the runtime.
+      render: text
