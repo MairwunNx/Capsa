@@ -204,7 +204,7 @@ def title_defs():
 def capsa_hero():
     defs, body = background([(170, 70, 460, "#7f52ff", 0.42), (1130, 600, 460, "#3fb950", 0.20), (1150, 60, 320, "#c711e1", 0.22)])
     defs += title_defs()
-    pill = "Kotlin Multiplatform · preview"
+    pill = "Kotlin · Compose Multiplatform"
     pw = chip(0, 0, pill, ACCENT["runtime"], 22)[1]
     body.append(chip(round(640 - pw / 2), 92, pill, ACCENT["runtime"], 22)[0])
     body.append(f'<text x="640" y="290" text-anchor="middle" font-size="150" font-weight="800" font-family="{esc(SANS)}" letter-spacing="-4">'
@@ -256,7 +256,9 @@ def highlight(line):
     return runs
 
 
-def code_card(x, y, w, size=20, line_h=33):
+def code_card(x, y, size=19, line_h=32):
+    """A window with the code. Its width follows the longest line: SF Mono advances 0.6 em per character."""
+    w = round(30 * 2 + 12 + max(len(line) for line in CODE) * size * 0.6)
     h = 64 + len(CODE) * line_h + 26
     parts = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="{CARD}" fill-opacity="0.92" stroke="{BORDER}" stroke-width="2"/>']
     for i, c in enumerate(("#ff5f57", "#febc2e", "#28c840")):
@@ -267,7 +269,7 @@ def code_card(x, y, w, size=20, line_h=33):
         spans = "".join(f'<tspan fill="{c}">{esc(s)}</tspan>' for s, c in highlight(line))
         parts.append(f'<text x="{x + 30}" y="{y + 64 + 26 + i * line_h}" font-family="{esc(MONO)}" font-size="{size}" '
                      f'xml:space="preserve">{spans}</text>')
-    return parts, h
+    return parts, w, h
 
 
 def capsa_code():
@@ -279,10 +281,11 @@ def capsa_code():
     for i, line in enumerate(("Async work as data.", "The runtime cancels", "the stale request.")):
         body.append(text(left, 300 + i * 48, line, 38, weight=700))
     size = 46
-    body += [kotlin_logo(left, 450, size), android_logo(left + size + 22, 450, size), ios_logo(left + (size + 22) * 2, 450, size)]
-    body.append(text(left, 540, "Android · iOS · macOS · JVM", 26, color=MUTED, weight=600))
-    card, h = code_card(508, 0, 684)
-    body.append(f'<g transform="translate(0 {round((H - h) / 2)})">{"".join(card)}</g>')
+    body += [kotlin_logo(left, 436, size), android_logo(left + size + 22, 436, size), ios_logo(left + (size + 22) * 2, 436, size)]
+    body.append(text(left, 524, "Compose Multiplatform", 26, color=FG, weight=700))
+    body.append(text(left, 558, "Android · iOS · macOS · JVM", 26, color=MUTED, weight=600))
+    card, w, h = code_card(0, 0)
+    body.append(f'<g transform="translate({W - 80 - w} {round((H - h) / 2)})">{"".join(card)}</g>')
     return svg("Capsa: async work as data, the runtime cancels the stale request", defs, body)
 
 
