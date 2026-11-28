@@ -26,7 +26,7 @@ The root holds what every implementation shares. Each implementation gets its ow
 | `ctxray/`, `ctxray.config.ts`, `ctxray.lock` | The ctxray tests of the skills, the projects they run on, and the pinned harness builds |
 | `.claude/skills/` | Skills for working on this repository, such as `update-deps`. Users never see them |
 | `docs/` | Pictures for the README and the wiki: `images/` (SVG in light and dark), `media/` (WebP in git, mp4 in LFS), `kdoc/`, `social/` |
-| `tools/` | Helper scripts: diagrams, the “Watch the video” buttons, skill install, benchmark comparison, benchmarks on a phone, the baseline profile |
+| `tools/` | Helper scripts: diagrams, the social previews, the “Watch the video” buttons, skill install, benchmark comparison, benchmarks on a phone, the baseline profile |
 | `.github/workflows/` | `build.yml` on every push, `ctxray.yml` on pushes to the skills, `release.yml`, `autopilot.yml` |
 
 Later implementations stand next to `kotlin/` and don’t change the root:
