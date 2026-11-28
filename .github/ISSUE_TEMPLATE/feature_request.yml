@@ -1,0 +1,35 @@
+name: 💡 Feature request
+description: Propose a new feature or a change to the API.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Capsa is a preview, so now is the time to shape its API. Tell me about your screen first, then about the solution.
+        A change to the rules themselves belongs to [Capability Slice Architecture](https://github.com/MairwunNx/Capability-Slice-Architecture/issues/new/choose).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What gets in your way
+      description: The scenario on your screen and what Capsa makes hard about it today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: How the code would look with your change. A sketch is enough.
+      render: kotlin
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you tried instead
+      description: Workarounds, and how other libraries solve it.
+  - type: checkboxes
+    id: pull-request
+    attributes:
+      label: Pull request
+      options:
+        - label: I’d like to send the pull request myself once we agree on the shape.
