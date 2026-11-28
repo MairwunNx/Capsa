@@ -221,10 +221,10 @@ def capsa_hero():
     body.append(chip(round(640 - pw / 2), 92, pill, ACCENT["runtime"], 22)[0])
     body.append(f'<text x="640" y="290" text-anchor="middle" font-size="150" font-weight="800" font-family="{esc(SANS)}" letter-spacing="-4">'
                 f'<tspan font-family="{esc(EMOJI)}" font-size="120">📦</tspan><tspan dx="24" fill="url(#title)">Capsa</tspan></text>')
-    body.append(text(640, 368, "Screens built from small capabilities", 46, weight=700, anchor="middle"))
+    body.append(text(640, 368, "Screens that stay simple", 50, weight=700, anchor="middle"))
     body += flow_row(640, 408)
     body += platforms(640, 506)
-    return svg("Capsa: screens built from small capabilities", defs, body)
+    return svg("Capsa: screens that stay simple", defs, body)
 
 
 CODE = [
@@ -290,15 +290,15 @@ def capsa_code():
     left = 96
     body.append(f'<text x="{left}" y="226" font-size="104" font-weight="800" font-family="{esc(SANS)}" letter-spacing="-3">'
                 f'<tspan font-family="{esc(EMOJI)}" font-size="84">📦</tspan><tspan dx="14" fill="url(#title)">Capsa</tspan></text>')
-    for i, line in enumerate(("Async work as data.", "The runtime cancels", "the stale request.")):
-        body.append(text(left, 300 + i * 48, line, 38, weight=700))
+    for i, line in enumerate(("Screens that", "stay simple.")):
+        body.append(text(left, 318 + i * 58, line, 50, weight=700))
     size = 46
     body += [kotlin_logo(left, 436, size), android_logo(left + size + 22, 436, size), ios_logo(left + (size + 22) * 2, 436, size)]
     body.append(text(left, 524, "Compose Multiplatform", 26, color=FG, weight=700))
     body.append(text(left, 558, "Android · iOS · macOS · JVM", 26, color=MUTED, weight=600))
     card, w, h = code_card(0, 0)
     body.append(f'<g transform="translate({W - 80 - w} {round((H - h) / 2)})">{"".join(card)}</g>')
-    return svg("Capsa: async work as data, the runtime cancels the stale request", defs, body)
+    return svg("Capsa: screens that stay simple", defs, body)
 
 
 if __name__ == "__main__":
