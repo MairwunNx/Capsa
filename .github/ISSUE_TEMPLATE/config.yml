@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 Wiki
+    url: https://github.com/MairwunNx/Capsa/wiki
+    about: The manual – installation, hosting, work, effects, testing, and the FAQ.
+  - name: 🔒 Report a vulnerability
+    url: https://github.com/MairwunNx/Capsa/security/advisories/new
+    about: Privately, never in a public issue.
+  - name: 🍰 Capability Slice Architecture
+    url: https://github.com/MairwunNx/Capability-Slice-Architecture/issues/new/choose
+    about: Propose a change to the rules and the guarantees that Capsa implements.
