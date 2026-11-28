@@ -12,6 +12,8 @@
   <img alt="Languages: English, Russian" src="https://img.shields.io/badge/languages-en%20%7C%20ru-blue">
 </p>
 
+<a href="https://cursor.com/link/prompt?text=Add%20Capsa%20to%20this%20project%3A%20follow%20https%3A%2F%2Fraw.githubusercontent.com%2FMairwunNx%2FCapsa%2Fmaster%2FSETUP.md"><img alt="Add Capsa in Cursor" src="https://img.shields.io/badge/Add%20Capsa%20in-Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white"></a>
+
 📦 **Capsa** is a Kotlin Multiplatform engine for screens built from small capabilities. Each capability owns one slice of the screen’s state and declares its async work as data: the runtime starts that work, cancels it, and drops stale results.
 
 Capsa implements [Capability Slice Architecture](https://github.com/MairwunNx/Capability-Slice-Architecture), a pattern for client apps inspired by [Feature-Action Architecture](https://github.com/MairwunNx/Feature-Action-Architecture).
@@ -125,8 +127,6 @@ Give your coding agent one line:
 ```text
 Add Capsa to this project: follow https://raw.githubusercontent.com/MairwunNx/Capsa/master/SETUP.md
 ```
-
-<a href="https://cursor.com/link/prompt?text=Add%20Capsa%20to%20this%20project%3A%20follow%20https%3A%2F%2Fraw.githubusercontent.com%2FMairwunNx%2FCapsa%2Fmaster%2FSETUP.md"><img alt="Open in Cursor" src="https://img.shields.io/badge/Open%20in-Cursor-000000?logo=cursor&logoColor=white"></a>
 
 The agent finds the newest version, adds Capsa to your build, installs the skills, and offers to move your first screen. It shows you each change to a file before it makes it.
 

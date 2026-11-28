@@ -12,6 +12,8 @@
   <img alt="Languages: English, Russian" src="https://img.shields.io/badge/languages-en%20%7C%20ru-blue">
 </p>
 
+<a href="https://cursor.com/link/prompt?text=Add%20Capsa%20to%20this%20project%3A%20follow%20https%3A%2F%2Fraw.githubusercontent.com%2FMairwunNx%2FCapsa%2Fmaster%2FSETUP.md"><img alt="Add Capsa in Cursor" src="https://img.shields.io/badge/Add%20Capsa%20in-Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white"></a>
+
 📦 **Capsa** — движок Kotlin Multiplatform для экранов из маленьких capability. Каждая capability владеет своим slice состояния экрана и описывает асинхронную работу как данные: runtime запускает эту работу, отменяет её и отбрасывает устаревшие ответы.
 
 Capsa реализует [Capability Slice Architecture](https://github.com/MairwunNx/Capability-Slice-Architecture) — паттерн для клиентских приложений, вдохновлённый [Feature-Action Architecture](https://github.com/MairwunNx/Feature-Action-Architecture).
@@ -125,8 +127,6 @@ fun CounterScreen() {
 ```text
 Add Capsa to this project: follow https://raw.githubusercontent.com/MairwunNx/Capsa/master/SETUP.md
 ```
-
-<a href="https://cursor.com/link/prompt?text=Add%20Capsa%20to%20this%20project%3A%20follow%20https%3A%2F%2Fraw.githubusercontent.com%2FMairwunNx%2FCapsa%2Fmaster%2FSETUP.md"><img alt="Open in Cursor" src="https://img.shields.io/badge/Open%20in-Cursor-000000?logo=cursor&logoColor=white"></a>
 
 Агент найдёт самую новую версию, подключит Capsa к сборке, поставит скиллы и предложит перевести первый экран. Каждую правку файла он сначала покажет вам.
 
