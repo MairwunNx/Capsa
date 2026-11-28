@@ -1,0 +1,96 @@
+{
+  "machine": {
+    "cpu": "Apple M1 (Virtual)",
+    "os": "Darwin 25.6.0 arm64",
+    "jdk": "17.0.21.1",
+    "vm": "OpenJDK 64-Bit Server VM 17.0.21.1+2"
+  },
+  "date": "2026-11-28",
+  "settings": "JMH throughput, 3 warmups and 5 iterations of 1 s, 1 fork, -prof gc",
+  "benchmarks": {
+    "CombineStateBenchmark.changeOneSlice": {
+      "mode": "thrpt",
+      "score": 1751.999,
+      "error": 256.157,
+      "unit": "ops/ms",
+      "allocBytesPerOp": 714.3
+    },
+    "DecideBenchmark.decide(reactions=1)": {
+      "mode": "thrpt",
+      "score": 136517.119,
+      "error": 30480.68,
+      "unit": "ops/ms",
+      "allocBytesPerOp": 32.0
+    },
+    "DecideBenchmark.decide(reactions=10)": {
+      "mode": "thrpt",
+      "score": 115563.613,
+      "error": 130674.735,
+      "unit": "ops/ms",
+      "allocBytesPerOp": 32.0
+    },
+    "DecideBenchmark.decide(reactions=30)": {
+      "mode": "thrpt",
+      "score": 138372.385,
+      "error": 62753.708,
+      "unit": "ops/ms",
+      "allocBytesPerOp": 32.0
+    },
+    "EffectHandlersBenchmark.handle(handlers=1)": {
+      "mode": "thrpt",
+      "score": 230800.229,
+      "error": 24995.237,
+      "unit": "ops/ms",
+      "allocBytesPerOp": 0.0
+    },
+    "EffectHandlersBenchmark.handle(handlers=10)": {
+      "mode": "thrpt",
+      "score": 178837.517,
+      "error": 101328.798,
+      "unit": "ops/ms",
+      "allocBytesPerOp": 0.0
+    },
+    "EffectHandlersBenchmark.handle(handlers=30)": {
+      "mode": "thrpt",
+      "score": 206513.799,
+      "error": 78660.45,
+      "unit": "ops/ms",
+      "allocBytesPerOp": 0.0
+    },
+    "FactPassBenchmark.passOneFact(capabilities=1)": {
+      "mode": "thrpt",
+      "score": 7964.018,
+      "error": 3719.507,
+      "unit": "ops/ms",
+      "allocBytesPerOp": 194.3
+    },
+    "FactPassBenchmark.passOneFact(capabilities=10)": {
+      "mode": "thrpt",
+      "score": 8881.821,
+      "error": 1482.355,
+      "unit": "ops/ms",
+      "allocBytesPerOp": 194.3
+    },
+    "LatestWorkBenchmark.typeOneCharacter": {
+      "mode": "thrpt",
+      "score": 239.868,
+      "error": 104.952,
+      "unit": "ops/ms",
+      "allocBytesPerOp": 2884.5
+    },
+    "StreamBenchmark.tenThousandSignals": {
+      "mode": "thrpt",
+      "score": 0.931,
+      "error": 0.367,
+      "unit": "ops/ms",
+      "allocBytesPerOp": 2514834.4
+    },
+    "ViolationReportBenchmark.reportUnhandledFact": {
+      "mode": "thrpt",
+      "score": 93.603,
+      "error": 43.792,
+      "unit": "ops/ms",
+      "allocBytesPerOp": 13554.5
+    }
+  }
+}
