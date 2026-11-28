@@ -4,6 +4,7 @@
     python3 tools/social.py capsa-code # only this one
 
 Each preview lands in docs/social as <name>.svg and <name>.png, 1280 × 640 and under 1 MB, as GitHub asks.
+One of them also becomes docs/social/banner.webp, the picture at the top of README.md and README.RU.md.
 Headless Chrome renders the PNG: set CHROME when it lives elsewhere. Upload the PNG by hand in
 Settings → General → Social preview: GitHub has no API for it.
 """
@@ -146,12 +147,23 @@ def render(name, markup):
         raise SystemExit(f"{name}.png is over 1 MB, the limit of GitHub")
 
 
-def main(previews):
+def banner(name):
+    """Turns the preview <name> into docs/social/banner.webp, the picture at the top of both READMEs."""
+    from PIL import Image
+    target = OUT / "banner.webp"
+    Image.open(OUT / f"{name}.png").convert("RGB").save(target, "WEBP", quality=90, method=6)
+    print(f"banner.webp  {target.stat().st_size // 1024} KB, from {name}")
+
+
+def main(previews, readme):
+    """Renders the previews named on the command line, or all of them, and the README banner from the preview readme."""
     wanted = sys.argv[1:] or list(previews)
     for name in wanted:
         if name not in previews:
             raise SystemExit(f"unknown preview {name}, known: {', '.join(previews)}")
         render(name, previews[name]())
+    if readme in wanted:
+        banner(readme)
 
 
 def group(x, y, items, size, gap):
@@ -290,4 +302,5 @@ def capsa_code():
 
 
 if __name__ == "__main__":
-    main({"capsa-hero": capsa_hero, "capsa-code": capsa_code})
+    # capsa-hero goes to Settings → Social preview: it reads as a thumbnail. capsa-code tops the READMEs.
+    main({"capsa-hero": capsa_hero, "capsa-code": capsa_code}, readme="capsa-code")
