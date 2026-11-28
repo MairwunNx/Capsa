@@ -55,4 +55,6 @@ One logical change goes into one commit, and each commit builds.
 
 Keep a pull request to one topic and fill in its template. A change that users notice gets an item in [CHANGELOG.md](CHANGELOG.md): add it to the top section while that version isn’t released yet, otherwise write the item into the pull request, and I place it at release. Each item starts with an emoji and a **bold** phrase about what the user gets.
 
+Everyone in the issues, the discussions, and the pull requests follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 By sending a pull request you agree to license your change under the [MIT License](LICENSE).
