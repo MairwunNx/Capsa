@@ -22,6 +22,7 @@ The root holds what every implementation shares. Each implementation gets its ow
 | `plugins/capsa/` | What users install for their agents: the `capsa` skill and the `capsa-setup`, `capsa-migrate`, `capsa-new`, `capsa-review` commands |
 | `.claude-plugin/` | The marketplace that lists the plugin |
 | `SETUP.md` | What an agent does to add Capsa to a project. The starter prompt of the README points to its raw URL |
+| `CONTRIBUTING.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | For outside contributors: how to build and send a change, where to report a vulnerability, the forms of an issue and a pull request |
 | `ctxray/`, `ctxray.config.ts`, `ctxray.lock` | The ctxray tests of the skills, the projects they run on, and the pinned harness builds |
 | `.claude/skills/` | Skills for working on this repository, such as `update-deps`. Users never see them |
 | `docs/` | Pictures for the README and the wiki: `images/` (SVG in light and dark), `media/` (WebP in git, mp4 in LFS), `kdoc/`, `social/` |
