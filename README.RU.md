@@ -68,6 +68,17 @@ kotlin {
 }
 ```
 
+Android-приложение без Kotlin Multiplatform берёт те же модули в обычном блоке `dependencies`:
+
+```kotlin
+// build.gradle.kts of an Android module
+dependencies {
+    implementation(platform("com.mairwunnx.capsa:capsa-bom:0.99.0"))
+    implementation("com.mairwunnx.capsa:capsa-compose")
+    testImplementation("com.mairwunnx.capsa:capsa-test")
+}
+```
+
 Capsa нужен Kotlin 2.4 или новее, а работает она на Android 6.0 (API 23) и новее, iOS, macOS на Apple silicon и JVM 17. Таргетов `js` и `wasmJs` у неё нет. Все ограничения перечислены на странице [Requirements](https://github.com/MairwunNx/Capsa/wiki/Requirements), а [Installation](https://github.com/MairwunNx/Capsa/wiki/Installation) рассказывает о version catalog и о модуле, который собирается ещё и для веба.
 
 ### 2. Напишите экран
