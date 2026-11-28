@@ -1,5 +1,7 @@
 # 📦 Capsa <sup>превью</sup>
 
+![Capsa: асинхронная работа как данные, рантайм отменяет устаревший запрос. Capability поиска на Kotlin ждёт паузы в наборе 300 мс](docs/social/banner.webp)
+
 <p align="center">
   <a href="https://central.sonatype.com/artifact/com.mairwunnx.capsa/capsa-core"><img alt="Maven Central" src="https://img.shields.io/maven-central/v/com.mairwunnx.capsa/capsa-core?label=Maven%20Central"></a>
   <a href="https://github.com/MairwunNx/Capsa/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/MairwunNx/Capsa/build.yml?branch=master&label=build"></a>

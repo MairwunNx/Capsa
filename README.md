@@ -1,5 +1,7 @@
 # 📦 Capsa <sup>preview</sup>
 
+![Capsa: async work as data, the runtime cancels the stale request. A search capability in Kotlin waits 300 ms for a pause in typing](docs/social/banner.webp)
+
 <p align="center">
   <a href="https://central.sonatype.com/artifact/com.mairwunnx.capsa/capsa-core"><img alt="Maven Central" src="https://img.shields.io/maven-central/v/com.mairwunnx.capsa/capsa-core?label=Maven%20Central"></a>
   <a href="https://github.com/MairwunNx/Capsa/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/MairwunNx/Capsa/build.yml?branch=master&label=build"></a>
