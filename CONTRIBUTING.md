@@ -4,6 +4,7 @@ Capsa is a preview until `1.0.0`, so your reports and pull requests shape its AP
 
 ## Before you start
 
+- **A question** goes to [Discussions](https://github.com/MairwunNx/Capsa/discussions), where the answer helps the next reader too.
 - **A bug fix** goes straight to a pull request. Add a test that fails without the fix.
 - **A new feature or an API change** starts with a [feature request](https://github.com/MairwunNx/Capsa/issues/new?template=feature_request.yml). Each public declaration stays with users for years, so we agree on the shape before you write the code.
 - **A change to the rules** of Capability Slice Architecture goes to [the specification](https://github.com/MairwunNx/Capability-Slice-Architecture/blob/master/CONTRIBUTING.md) first. Capsa follows every rule of CSA, and when the two disagree, CSA wins.
