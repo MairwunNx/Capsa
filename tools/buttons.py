@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "docs" / "media"
 
-LABELS = {"en": "Watch the video", "ru": "Смотреть видео"}
+LABELS = {"en": "Watch the video"}
 
 HEIGHT, RADIUS, PAD, GAP, SIZE = 80, 16, 36, 18, 34
 BLUE, WHITE = "#0969da", "#ffffff"
