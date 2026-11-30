@@ -81,7 +81,7 @@ dependencies {
 }
 ```
 
-Capsa needs Kotlin 2.4 or newer and runs on Android 6.0 (API 23) and up, iOS, macOS on Apple silicon, and JVM 17. It has no `js` or `wasmJs` targets. [Requirements](https://github.com/MairwunNx/Capsa/wiki/Requirements) lists every limit, and [Installation](https://github.com/MairwunNx/Capsa/wiki/Installation) covers the version catalog and a module that also builds for the web.
+Capsa needs Kotlin 2.4 or newer and runs on Android 6.0 (API 23) and up, iOS, macOS on Apple silicon, and JVM 17 and up. It has no `js` or `wasmJs` targets. [Requirements](https://github.com/MairwunNx/Capsa/wiki/Requirements) lists every limit, and [Installation](https://github.com/MairwunNx/Capsa/wiki/Installation) covers the version catalog and a module that also builds for the web.
 
 ### 2. Write a screen
 

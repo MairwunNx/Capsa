@@ -47,7 +47,7 @@ UI отправляет интент, capability решает, что он зн�
 - 🧪 **Тесты без Android и iOS.** `capsa-test` запускает настоящий runtime на виртуальном времени в обычном `commonTest`: вы отправляете факты и проверяете slice и эффекты. `capsa-viewmodel-test` делает то же для целого view model.
 - 🔍 **Ошибки ловятся до ревью.** `capsa-detekt` добавляет правила для detekt 2: факт без `data`, решение без имён аргументов, хост, который навсегда держит экран видимым.
 - 📱 **Android и iOS из одного кода.** Экраны на Compose Multiplatform работают на Android, iOS, macOS и десктопе, а хостом служит сама композиция или `ViewModel`.
-- 🤖 **Ваш агент знает Capsa.** Скиллы для Claude Code, OpenCode, Codex, Gemini CLI и Cursor подключают Capsa к проекту, переводят на неё экран, пишут новые capability и проверяют код на правила.
+- 🤖 **Ваш агент знает Capsa.** Скиллы для Claude Code, OpenCode, Codex, Gemini CLI и Cursor подключают Capsa к проекту, переводят на неё экран, пишут новые capability и проверяют код по правилам.
 
 ## Как начать
 
@@ -81,7 +81,7 @@ dependencies {
 }
 ```
 
-Capsa нужен Kotlin 2.4 или новее, а работает она на Android 6.0 (API 23) и новее, iOS, macOS на Apple silicon и JVM 17. Таргетов `js` и `wasmJs` у неё нет. Все ограничения перечислены на странице [Requirements](https://github.com/MairwunNx/Capsa/wiki/Requirements), а [Installation](https://github.com/MairwunNx/Capsa/wiki/Installation) рассказывает о version catalog и о модуле, который собирается ещё и для веба.
+Capsa нужен Kotlin 2.4 или новее, а работает она на Android 6.0 (API 23) и новее, iOS, macOS на Apple silicon, а также JVM 17 и новее. Таргетов `js` и `wasmJs` у неё нет. Все ограничения перечислены на странице [Requirements](https://github.com/MairwunNx/Capsa/wiki/Requirements), а [Installation](https://github.com/MairwunNx/Capsa/wiki/Installation) рассказывает о version catalog и о модуле, который собирается ещё и для веба.
 
 ### 2. Напишите экран
 
@@ -118,7 +118,7 @@ fun CounterScreen() {
 
 Привыкли к `ViewModel`? Добавьте `capsa-viewmodel`, и тот же экран живёт в `class CounterViewModel : CapsaViewModel() { val state = install(counter()) }`.
 
-Страница [Getting started](https://github.com/MairwunNx/Capsa/wiki/Getting-started) идёт дальше: тест на harness, эффекты и как выбрать хост.
+Страница [Getting started](https://github.com/MairwunNx/Capsa/wiki/Getting-started) идёт дальше: тест на harness, эффекты и выбор хоста.
 
 ### 3. Или поручите это агенту
 
@@ -148,7 +148,7 @@ Add Capsa to this project: follow https://raw.githubusercontent.com/MairwunNx/Ca
 
 **Разработчикам приложений:** [Installation](https://github.com/MairwunNx/Capsa/wiki/Installation) · [Requirements](https://github.com/MairwunNx/Capsa/wiki/Requirements) · [Getting started](https://github.com/MairwunNx/Capsa/wiki/Getting-started) · [Concepts](https://github.com/MairwunNx/Capsa/wiki/Concepts) · [Capabilities and slices](https://github.com/MairwunNx/Capsa/wiki/Capabilities-and-slices) · [Hosting](https://github.com/MairwunNx/Capsa/wiki/Hosting) · [Work and cancellation](https://github.com/MairwunNx/Capsa/wiki/Work-and-cancellation) · [Streams](https://github.com/MairwunNx/Capsa/wiki/Streams) · [Debounce and retries](https://github.com/MairwunNx/Capsa/wiki/Debounce-and-retries) · [Effects](https://github.com/MairwunNx/Capsa/wiki/Effects) · [Projections](https://github.com/MairwunNx/Capsa/wiki/Projections) · [Ports and wiring](https://github.com/MairwunNx/Capsa/wiki/Ports-and-wiring) · [Saving state](https://github.com/MairwunNx/Capsa/wiki/Saving-state) · [Errors and crash free release](https://github.com/MairwunNx/Capsa/wiki/Errors-and-crash-free-release) · [Communication](https://github.com/MairwunNx/Capsa/wiki/Communication) · [Testing](https://github.com/MairwunNx/Capsa/wiki/Testing) · [Observability](https://github.com/MairwunNx/Capsa/wiki/Observability) · [Migrating a screen](https://github.com/MairwunNx/Capsa/wiki/Migrating-a-screen) · [AI agents](https://github.com/MairwunNx/Capsa/wiki/AI-agents) · [FAQ](https://github.com/MairwunNx/Capsa/wiki/FAQ)
 
-**Тем, кто развивает Capsa:** [Как прислать изменение](CONTRIBUTING.md) · [Releasing](https://github.com/MairwunNx/Capsa/wiki/Releasing) · [Сборка и проверка](CLAUDE.md#build-and-check) · [Демо-приложение](kotlin/samples) · [Видео демо](tools/media/README.md) · [CHANGELOG.md](CHANGELOG.md)
+**Тем, кто развивает Capsa:** [Как прислать изменение](CONTRIBUTING.md) · [Releasing](https://github.com/MairwunNx/Capsa/wiki/Releasing) · [Сборка и проверка](CLAUDE.md#build-and-check) · [Демо-приложение](kotlin/samples) · [Демо-видео](tools/media/README.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ## Связанные проекты
 
