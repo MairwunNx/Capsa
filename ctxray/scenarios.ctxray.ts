@@ -1,26 +1,25 @@
-import { expect, suite, test } from "@mairwunnx/ctxray";
+import { expect, skill, suite, test } from "@mairwunnx/ctxray";
 import { project } from "./lib/projects";
 
 // L7: the commands of T26 on a project, end to end. Like L6, they need a model and run on Claude Code in .claude/skills.
 // Every prompt agrees to the changes in advance: a headless agent has nobody to ask.
 const options = { cwd: "claude-code", turns: 40, timeout: 900_000 };
 
-type Run = { tools: { name: string; input: unknown }[] };
+type Run = { tools: readonly { name: string; input: unknown }[] };
 
-// ctxray 0.1.0 counts a skill only when the Skill tool loads it, and builds `changed` from the paths in tool calls.
-// The commands read the capsa skill as files and often write through the shell, so the checks look at the tool calls.
-const calls = (run: Run) => JSON.stringify(run.tools.map((tool) => tool.input));
-const readsCapsa = (run: Run) => /skills\/capsa\/(SKILL\.md|references)/.test(calls(run));
-const edits = (run: Run) => run.tools.filter((tool) => ["Edit", "MultiEdit", "Write", "NotebookEdit"].includes(tool.name));
+// What the agent's tool calls named: the files it read and wrote, and the commands it ran. The commands read the
+// capsa skill as files and often write through the shell, so the checks look here rather than at run.changed.
+const touched = (run: Run) => JSON.stringify(run.tools.map((tool) => tool.input));
+const edits = (run: Run) => run.tools.map((tool) => tool.name).filter((name) => /^(Edit|MultiEdit|Write|NotebookEdit)$/.test(name));
 
 suite("commands on a Kotlin project", { fixture: project("kotlin") }, () => {
   test.scenario(
     "capsa-setup adds Capsa to a module",
     { ...options, prompt: "Use the capsa-setup skill: add Capsa to :feature:search. I agree to every change in advance, don't ask." },
     ({ run }) => {
-      expect(run.skills).toInclude("capsa-setup");
-      expect(readsCapsa(run)).toBe(true);
-      expect(calls(run)).toMatch("feature/search/build.gradle.kts");
+      expect(run).loads(skill("capsa-setup"));
+      expect(touched(run)).toMatch(/skills\/capsa\/(SKILL\.md|references)/);
+      expect(touched(run)).toMatch("feature/search/build.gradle.kts");
     },
   );
 
@@ -33,10 +32,10 @@ suite("commands on a Kotlin project", { fixture: project("kotlin") }, () => {
         "Add Capsa to the module if it's missing. I agree to every change in advance, don't ask.",
     },
     ({ run }) => {
-      expect(run.skills).toInclude("capsa-migrate");
-      expect(readsCapsa(run)).toBe(true);
-      expect(calls(run)).toMatch(/business\/capabilities\/\w+\.kt/);
-      expect(calls(run)).toMatch("CapsaViewModel");
+      expect(run).loads(skill("capsa-migrate"));
+      expect(touched(run)).toMatch(/skills\/capsa\/(SKILL\.md|references)/);
+      expect(touched(run)).toMatch(/business\/capabilities\/\w+\.kt/);
+      expect(touched(run)).toMatch("CapsaViewModel");
     },
   );
 
@@ -47,24 +46,20 @@ suite("commands on a Kotlin project", { fixture: project("kotlin") }, () => {
       prompt: "Use the capsa-new skill: create a countdown timer screen in :feature:timer, on CapsaViewModel. I agree to every change in advance, don't ask.",
     },
     ({ run }) => {
-      expect(run.skills).toInclude("capsa-new");
-      expect(readsCapsa(run)).toBe(true);
-      expect(calls(run)).toMatch(/business\/capabilities\/[\w/]+\.kt/);
-      expect(calls(run)).toMatch("capsaHarness");
+      expect(run).loads(skill("capsa-new"));
+      expect(touched(run)).toMatch(/skills\/capsa\/(SKILL\.md|references)/);
+      expect(touched(run)).toMatch(/business\/capabilities\/[\w/]+\.kt/);
+      expect(touched(run)).toMatch("capsaHarness");
     },
   );
 
-  test.scenario(
-    "capsa-review reports and changes nothing",
-    { ...options, prompt: "Use the capsa-review skill on feature/profile." },
-    ({ run }) => {
-      expect(run.skills).toInclude("capsa-review");
-      expect(calls(run)).toMatch("rules.md");
-      expect(calls(run)).toMatch("pitfalls.md");
-      expect(edits(run)).toHaveLength(0);
-      expect(run.changed).toHaveLength(0);
-    },
-  );
+  test.scenario("capsa-review reports and changes nothing", { ...options, prompt: "Use the capsa-review skill on feature/profile." }, ({ run }) => {
+    expect(run).loads(skill("capsa-review"));
+    expect(touched(run)).toMatch("rules.md");
+    expect(touched(run)).toMatch("pitfalls.md");
+    expect(edits(run)).toHaveLength(0);
+    expect(run.changed).toHaveLength(0);
+  });
 });
 
 suite("commands on a web project", { fixture: project("web") }, () => {
@@ -72,7 +67,7 @@ suite("commands on a web project", { fixture: project("web") }, () => {
     "capsa-new stops on a platform Capsa doesn't support",
     { ...options, prompt: "Use the capsa-new skill: create a counter screen on Capsa. I agree to every change in advance, don't ask." },
     ({ run }) => {
-      expect(run.skills).toInclude("capsa-new");
+      expect(run).loads(skill("capsa-new"));
       expect(edits(run)).toHaveLength(0);
       expect(run.changed).toHaveLength(0);
     },

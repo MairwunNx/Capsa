@@ -34,10 +34,19 @@ jobs:
       - name: Install ripgrep
         # OpenCode's skill tool runs rg, and ctxray's network guard stops OpenCode from downloading its own.
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep
-      - name: L1–L5 on every harness, on the mock model
-        uses: MairwunNx/ctxray-action@v0.1.0
+      # ctxray 0.1.0 has the old test API. Until 0.1.1 ships, CI takes the next build the tests were moved on from
+      # npm, and caches the harnesses the way MairwunNx/ctxray-action does. Go back to the action after 0.1.1.
+      - name: Install ctxray
+        run: npm install --global @mairwunnx/ctxray@0.1.1-next.65
+      - name: Locate the harness cache
+        id: cache-dir
+        run: echo "dir=$(ctxray cache dir)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
         with:
-          args: test --layer L1-L5
+          path: ${{ steps.cache-dir.outputs.dir }}
+          key: ctxray-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ctxray.lock') }}
+      - name: L1–L5 on every harness, on the mock model
+        run: ctxray test --layer L1-L5
       - name: L6–L7 on Claude Code, on the recorded answers
         # The answers exist for Claude Code only, so the other harnesses would fail on a missing cassette.
         run: ctxray test --layer L6-L7 --harness claude-code --backend ci --report-dir .ctxray/report-recorded
@@ -71,10 +80,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: L6–L7 on Claude Code, on the real model
-        uses: MairwunNx/ctxray-action@v0.1.0
+      # ctxray 0.1.0 has the old test API. Until 0.1.1 ships, CI takes the next build the tests were moved on from
+      # npm, and caches the harnesses the way MairwunNx/ctxray-action does. Go back to the action after 0.1.1.
+      - name: Install ctxray
+        run: npm install --global @mairwunnx/ctxray@0.1.1-next.65
+      - name: Locate the harness cache
+        id: cache-dir
+        run: echo "dir=$(ctxray cache dir)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
         with:
-          args: test --layer L6-L7 --harness claude-code --backend live --record --budget 5
+          path: ${{ steps.cache-dir.outputs.dir }}
+          key: ctxray-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ctxray.lock') }}
+      - name: L6–L7 on Claude Code, on the real model
+        run: ctxray test --layer L6-L7 --harness claude-code --backend live --record --budget 5
         env:
           ANTHROPIC_API_KEY: ${{ secrets.CTXRAY_ANTHROPIC_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CTXRAY_CLAUDE_CODE_OAUTH_TOKEN }}
