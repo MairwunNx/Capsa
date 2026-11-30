@@ -52,7 +52,7 @@ import kotlinx.coroutines.flow.StateFlow
  * ### How long it lives
  *
  * [rememberCapsa] keeps the object with `retain` from Compose. A rotation on Android doesn’t recreate it, and the works
- * keep running. When the screen leaves the composition for good, the scope ends, and with it the runtime and its works.
+ * keep running. When the screen leaves the composition and nothing retains it, the scope ends, and with it the runtime and its works.
  * A screen on the back stack lives as long as the navigation keeps a `RetainedValuesStore` for it, see [rememberCapsa].
  *
  * The object outlives the activity on Android, so it must not hold the activity or its `Context`:

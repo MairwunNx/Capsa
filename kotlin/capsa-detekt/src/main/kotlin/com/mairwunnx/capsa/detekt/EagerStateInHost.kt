@@ -18,7 +18,7 @@ import org.jetbrains.kotlin.psi.psiUtil.collectDescendantsOfType
  */
 internal class EagerStateInHost(config: Config) : Rule(
     config,
-    "A host shares its flows with mapState, combineState, or WhileSubscribed: an eager stateIn keeps the screen visible for good.",
+    "A host shares its flows with mapState, combineState, or WhileSubscribed: an eager stateIn keeps the screen visible even on the back stack.",
 ) {
 
     override fun visit(root: KtFile) {
@@ -32,7 +32,7 @@ internal class EagerStateInHost(config: Config) : Rule(
                 report(
                     Finding(
                         Entity.from(call),
-                        "${call.calleeName} with an eager start keeps the screen visible for good. Use mapState, combineState, or SharingStarted.WhileSubscribed.",
+                        "${call.calleeName} with an eager start keeps the screen visible even on the back stack. Use mapState, combineState, or SharingStarted.WhileSubscribed.",
                     ),
                 )
             }

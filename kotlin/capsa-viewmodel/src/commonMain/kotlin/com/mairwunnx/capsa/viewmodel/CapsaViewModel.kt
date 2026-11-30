@@ -68,7 +68,7 @@ import kotlinx.coroutines.flow.StateFlow
  *
  * Read slices inside the view model through `.value` or build projections with `mapState` and `combineState`:
  * they don’t count as collectors. Your own `stateIn(viewModelScope, SharingStarted.Eagerly)` or `launch { slice.collect {} }`
- * over a slice is a collector that never leaves, so the screen stays visible for good. `SharingStarted.WhileSubscribed`
+ * over a slice is a collector that never leaves, so the screen stays visible even on the back stack. `SharingStarted.WhileSubscribed`
  * passes the collectors of the UI through. A test without UI collects the state, for example in `backgroundScope`,
  * otherwise works with `whileVisible` don’t start.
  *

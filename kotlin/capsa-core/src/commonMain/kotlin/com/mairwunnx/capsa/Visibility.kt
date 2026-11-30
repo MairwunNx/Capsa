@@ -26,7 +26,7 @@ public sealed interface CapsaVisibility {
      * where the old screen leaves and the new one comes a moment later, doesn’t restart the works.
      *
      * A collector that never stops, such as `stateIn(viewModelScope, SharingStarted.Eagerly)` over a slice, keeps the screen
-     * visible for good. Inside a view model read `.value` or build projections with [mapState] and [combineState]:
+     * visible even on the back stack: only the background of the app hides it. Inside a view model read `.value` or build projections with [mapState] and [combineState]:
      * they read the slice past the counter.
      *
      * @property grace how long the screen stays visible after the last collector leaves

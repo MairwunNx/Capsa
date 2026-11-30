@@ -130,7 +130,7 @@ public class CapsaRuntime internal constructor(
      * The effects for the host. Only one collector may read them.
      *
      * Their collector doesn’t count as a watcher of the screen: a host that collects them all the time, such as
-     * a view model, would keep the screen visible for good. A host hands the screen its own flow through [watched].
+     * a view model, would keep the screen visible even on the back stack. A host hands the screen its own flow through [watched].
      */
     public val effects: Flow<Effect> = outbox.receiveAsFlow()
 
