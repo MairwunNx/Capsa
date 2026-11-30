@@ -1,4 +1,4 @@
-"""Draws the “Watch the video” buttons that sit under the demo videos in the READMEs and the wiki.
+"""Draws the “Watch the video” buttons that sit under the demo videos in the wiki.
 
     python3 tools/buttons.py
 

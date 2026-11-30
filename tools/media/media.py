@@ -63,7 +63,7 @@ def duration(path):
 
 
 def encode(example, platform, taps):
-    """Turns the raw recording into the mp4 for LFS, the animated WebP for the README, and the first frame as a PNG.
+    """Turns the raw recording into the mp4 for LFS, the animated WebP for the wiki, and the first frame as a PNG.
 
     taps holds {"t", "x", "y", "ms"} in seconds and pixels of the raw recording. Each tap shows as a spot.
     """

@@ -11,7 +11,7 @@ tools/media/record.sh all ios
 The examples are `counter`, `search`, `like`, `clock`, `profile`, `dashboard`, `crash-free`, and `two-screens`. Each one ends up as three files:
 
 - `<example>-<platform>.mp4`: H.264 without sound, 720 px wide, stored in Git LFS.
-- `<example>-<platform>.webp`: the animated copy for the README and the wiki, 360 px wide at 15 fps.
+- `<example>-<platform>.webp`: the animated copy for the wiki, 360 px wide at 15 fps.
 - `<example>-<platform>.png`: the first frame, for a preview.
 
 Commit them with `docs(media): <example> example on android and ios`.
