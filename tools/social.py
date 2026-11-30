@@ -287,7 +287,8 @@ def code_card(x, y, size=19, line_h=32):
 def capsa_code():
     defs, body = background([(120, 120, 460, "#7f52ff", 0.42), (1160, 580, 440, "#3fb950", 0.20), (760, 40, 300, "#c711e1", 0.16)])
     defs += title_defs()
-    left = 96
+    # The same margin on both sides, so the code window keeps clear of the title.
+    left = 64
     body.append(f'<text x="{left}" y="226" font-size="104" font-weight="800" font-family="{esc(SANS)}" letter-spacing="-3">'
                 f'<tspan font-family="{esc(EMOJI)}" font-size="84">📦</tspan><tspan dx="14" fill="url(#title)">Capsa</tspan></text>')
     for i, line in enumerate(("Screens that", "stay simple.")):
@@ -297,7 +298,7 @@ def capsa_code():
     body.append(text(left, 524, "Compose Multiplatform", 26, color=FG, weight=700))
     body.append(text(left, 558, "Android · iOS · macOS · JVM", 26, color=MUTED, weight=600))
     card, w, h = code_card(0, 0)
-    body.append(f'<g transform="translate({W - 80 - w} {round((H - h) / 2)})">{"".join(card)}</g>')
+    body.append(f'<g transform="translate({W - left - w} {round((H - h) / 2)})">{"".join(card)}</g>')
     return svg("Capsa: screens that stay simple", defs, body)
 
 
