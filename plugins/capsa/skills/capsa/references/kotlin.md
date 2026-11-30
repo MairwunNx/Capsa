@@ -23,10 +23,12 @@ Capsa has no `js` and no `wasmJs` targets. A module that also builds for the web
 
 ```kotlin
 // build.gradle.kts of a module with js or wasmJs
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 
 kotlin {
     // Every target but the web: Android, iOS, macOS, and the JVM.
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
     applyDefaultHierarchyTemplate {
         common {
             group("capsa") {
@@ -282,7 +284,7 @@ LikeContent(ui, onIntent = like::send)
 - The runtime outlives the activity on Android. Pass the `Application`, never the activity or its `Context`.
 - A rotation keeps the runtime: `retain` holds it through a configuration change on Android, and the works keep running. iOS, macOS, and the desktop don’t recreate the composition.
 - `installSaved` goes to `LocalSaveableStateRegistry`, the store of `rememberSaveable`. Without a registry the capability works and nothing is saved.
-- When the screen leaves the composition for good, the runtime and its works stop. A screen on the back stack keeps its runtime only if the navigation wraps the content of each entry in a `RetainedValuesStore`, as a `NavEntryDecorator` over `RetainedValuesStoreRegistry` does in Navigation 3. Otherwise the works stop, and the saved slices come back on return. A `CapsaViewModel` lives as long as its `ViewModelStore`.
+- When the screen leaves the composition and nothing retains it, the runtime and its works stop. A screen on the back stack keeps its runtime only if the navigation wraps the content of each entry in a `RetainedValuesStore`, as a `NavEntryDecorator` over `RetainedValuesStoreRegistry` does in Navigation 3. Otherwise the works stop, and the saved slices come back on return. A `CapsaViewModel` lives as long as its `ViewModelStore`.
 - In a test, decisions run on `Dispatchers.Main.immediate`, so set `Dispatchers.setMain(dispatcher)`. Works take `config = CapsaScope.defaultConfig().copy(workContext = dispatcher)`.
 
 ## Every host
@@ -295,7 +297,7 @@ Nobody reports visibility by hand. The runtime counts the screen as visible whil
 - A rotation doesn’t restart the streams: after the last collector leaves, the runtime waits `CapsaVisibility.Watched(grace)`, one second by default.
 - Until the first collector the screen is hidden, so a `whileVisible` stream from the `bootstrap` waits for the UI.
 - The foreground comes from `ProcessLifecycleOwner` on Android, from the app state on iOS, and on macOS from the windows of the app: ⌘H or all windows minimized to the Dock or closed, while the process keeps running, hide the screen. A window that another app covers doesn’t. The JVM has no foreground layer: Compose Desktop drops a minimized or hidden window to `CREATED`, and the lifecycle-aware collectors stop.
-- Inside a host read slices through `.value` or build projections. Your own `stateIn(viewModelScope, SharingStarted.Eagerly)` or `launch { slice.collect {} }` over a slice never stops collecting and keeps the screen visible for good. `SharingStarted.WhileSubscribed` passes the UI collectors through.
+- Inside a host read slices through `.value` or build projections. Your own `stateIn(viewModelScope, SharingStarted.Eagerly)` or `launch { slice.collect {} }` over a slice never stops collecting and keeps the screen visible even on the back stack. `SharingStarted.WhileSubscribed` passes the UI collectors through.
 - `CapsaConfig(visibility = CapsaVisibility.Host)` turns the counting off: only `CapsaRuntime.onVisibilityChanged` decides, and the screen starts visible.
 
 ### Saving slices
@@ -424,7 +426,7 @@ For a project on detekt 2, `detektPlugins("com.mairwunnx.capsa:capsa-detekt")` a
 |---|---|
 | `FactWithoutData` | An intent, a signal, or an effect that isn’t `data class` or `data object`, through the sealed interfaces of the same file |
 | `DecisionWithPositionalArguments` | `Decision(…)` with an argument by position |
-| `EagerStateInHost` | `stateIn` or `shareIn` with `Eagerly` or `Lazily` inside a `CapsaViewModel` or a `CapsaComposable`: the screen stays visible for good |
+| `EagerStateInHost` | `stateIn` or `shareIn` with `Eagerly` or `Lazily` inside a `CapsaViewModel` or a `CapsaComposable`: the screen stays visible even on the back stack |
 | `AdvanceUntilIdleWithHarness` | `advanceUntilIdle()` in a file with `capsaHarness`: it runs nothing |
 
 A project on detekt 1.x can’t load the plugin. Check these points by hand there.

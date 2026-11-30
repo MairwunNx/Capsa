@@ -79,7 +79,7 @@ When the screen comes back, the runtime calls the stream’s block again. A stre
 Nobody calls anything: the runtime counts who collects the screen. A slice, a projection, or `effects.flow` with a collector makes the screen visible, and the app in the background hides it. Three things break this:
 
 - **`collectAsState()` without a lifecycle.** The composition stays alive below `STARTED` and keeps collecting, for example while another activity of the app covers the screen, so the streams keep going. The foreground layer catches only the background of the whole app. Use `collectAsStateWithLifecycle()`.
-- **A collector in the view model.** `stateIn(viewModelScope, SharingStarted.Eagerly)` or `launch { slice.collect {} }` over a slice never stops collecting, so the screen stays visible for good. Read `.value` or build projections with `mapState` and `combineState`: they don’t count.
+- **A collector in the view model.** `stateIn(viewModelScope, SharingStarted.Eagerly)` or `launch { slice.collect {} }` over a slice never stops collecting, so the screen stays visible even on the back stack, and only the background of the app hides it. Read `.value` or build projections with `mapState` and `combineState`: they don’t count.
 - **A view model test without UI.** Nobody collects, so `whileVisible` streams never start. Collect the state with `collectAsScreen(…)` of `capsa-viewmodel-test` or in `backgroundScope`, or test the capability with `capsaHarness`, where the screen starts visible.
 
 A short read such as `slice.first()` counts too: the screen turns visible and stays so for the grace, one second by default.
