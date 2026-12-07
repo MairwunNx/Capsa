@@ -2,6 +2,11 @@
 
 The “Release” workflow takes the notes for a version from its section here, unless you type them into its `changelog` field.
 
+## 0.99.1
+
+- ⬆️ **Fresh dependencies.** Builds on Kotlin 2.5.0 and Android Gradle Plugin 9.5.3. The libraries your project gets with Capsa stay on the same versions.
+- ⚠️ **Kotlin 2.5 for your project.** Capsa now compiles with Kotlin 2.5.0, so build the project that uses it with Kotlin 2.5 or newer. `minSdk` stays 23.
+
 ## 0.99.0
 
 The first preview of Capsa. The API may still change before `1.0.0`: try it on a screen and tell me what gets in your way.
