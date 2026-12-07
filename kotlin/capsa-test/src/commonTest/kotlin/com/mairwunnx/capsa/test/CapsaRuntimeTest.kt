@@ -14,7 +14,6 @@ import com.mairwunnx.capsa.WorkPolicy
 import com.mairwunnx.capsa.capability
 import com.mairwunnx.capsa.combineState
 import com.mairwunnx.capsa.mapState
-import com.mairwunnx.capsa.stream
 import com.mairwunnx.capsa.work
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineExceptionHandler
