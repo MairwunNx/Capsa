@@ -1,6 +1,6 @@
 [versions]
 kotlin = "2.5.0"
-agp = "9.5.2"
+agp = "9.5.3"
 android-compileSdk = "37"
 android-minSdk = "23"
 # Navigation 3 in the demo app needs Android 7.0.
