@@ -113,6 +113,24 @@ Add Capsa to this project: follow https://raw.githubusercontent.com/MairwunNx/Ca
 
 Агент подключит Capsa к сборке, поставит скиллы и предложит перевести первый экран. Каждую правку он сначала покажет вам. Страница [AI agents](https://github.com/MairwunNx/Capsa/wiki/AI-agents) описывает Claude Code, OpenCode, Codex, Gemini CLI и Cursor и то, как поставить скиллы вручную.
 
+В Claude Code плагин ставится сразу, и он включится во всех ваших проектах:
+
+```sh
+claude plugin install capsa --marketplace MairwunNx/Capsa
+```
+
+Или **только в этом проекте**: плагин попадёт в `.claude/settings.json`, и команда получит его через git:
+
+```sh
+claude plugin install capsa --marketplace MairwunNx/Capsa --scope project
+```
+
+Codex, OpenCode, Cursor и Gemini CLI читают скиллы из `.agents/skills/`. Когда команда спросит про агентов, не выбирайте Claude Code, если у него уже есть плагин:
+
+```sh
+npx skills add MairwunNx/Capsa/plugins/capsa/skills
+```
+
 ## Документация
 
 Руководство живёт в [вики](https://github.com/MairwunNx/Capsa/wiki), на английском. Начните с [Getting started](https://github.com/MairwunNx/Capsa/wiki/Getting-started) и [Concepts](https://github.com/MairwunNx/Capsa/wiki/Concepts), а потом переведите настоящий экран по странице [Migrating a screen](https://github.com/MairwunNx/Capsa/wiki/Migrating-a-screen). [FAQ](https://github.com/MairwunNx/Capsa/wiki/FAQ) отвечает на частые вопросы, а [демо-приложение](kotlin/samples) запускает каждый пример на Android, iOS и десктопе.

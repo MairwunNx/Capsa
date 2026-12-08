@@ -113,6 +113,24 @@ Add Capsa to this project: follow https://raw.githubusercontent.com/MairwunNx/Ca
 
 The agent adds Capsa to your build, installs the skills, and offers to move your first screen. It shows you each change before it makes it. [AI agents](https://github.com/MairwunNx/Capsa/wiki/AI-agents) covers Claude Code, OpenCode, Codex, Gemini CLI, and Cursor, and how to install the skills by hand.
 
+In Claude Code, install the plugin straight away. This turns it on in all your projects:
+
+```sh
+claude plugin install capsa --marketplace MairwunNx/Capsa
+```
+
+Or **only in this project**: the plugin lands in `.claude/settings.json`, and your team gets it through git:
+
+```sh
+claude plugin install capsa --marketplace MairwunNx/Capsa --scope project
+```
+
+Codex, OpenCode, Cursor, and Gemini CLI read the skills from `.agents/skills/`. When the command asks for the agents, leave out Claude Code if it has the plugin:
+
+```sh
+npx skills add MairwunNx/Capsa/plugins/capsa/skills
+```
+
 ## Documentation
 
 The [wiki](https://github.com/MairwunNx/Capsa/wiki) holds the manual. Start with [Getting started](https://github.com/MairwunNx/Capsa/wiki/Getting-started) and [Concepts](https://github.com/MairwunNx/Capsa/wiki/Concepts), then move a real screen with [Migrating a screen](https://github.com/MairwunNx/Capsa/wiki/Migrating-a-screen). [FAQ](https://github.com/MairwunNx/Capsa/wiki/FAQ) answers the usual questions, and [the demo app](kotlin/samples) runs every example on Android, iOS, and the desktop.
