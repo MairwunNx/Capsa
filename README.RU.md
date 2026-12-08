@@ -14,7 +14,7 @@
 
 <a href="https://cursor.com/link/prompt?text=Add%20Capsa%20to%20this%20project%3A%20follow%20https%3A%2F%2Fraw.githubusercontent.com%2FMairwunNx%2FCapsa%2Fmaster%2FSETUP.md"><img alt="Add Capsa in Cursor" src="https://img.shields.io/badge/Add%20Capsa%20in-Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white"></a>
 
-📦 **Capsa** — движок Kotlin Multiplatform для экранов из маленьких capability. Каждая capability владеет своим slice состояния экрана и описывает асинхронную работу как данные: runtime запускает эту работу, отменяет её и отбрасывает результаты отменённых запросов.
+📦 **Capsa** — движок Kotlin Multiplatform для [Capability Slice Architecture](https://github.com/MairwunNx/Capability-Slice-Architecture): экраны из маленьких capability, у каждой свой slice состояния, на Android и iOS.
 
 [English version](README.md)
 
